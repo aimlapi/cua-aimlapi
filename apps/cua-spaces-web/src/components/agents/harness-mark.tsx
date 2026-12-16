@@ -30,6 +30,7 @@ const PROVIDER_MARKS: Record<string, AppMark> = {
   "provider:alibaba": providerMark("alibabacloud"),
   "provider:qwen-oauth": providerMark("qwen"),
   "provider:ai-gateway": providerMark("vercel"),
+  "provider:aimlapi": providerMark("aimlapi"),
   "provider:arcee": providerMark("arcee"),
   "provider:azure-foundry": providerMark("azureai"),
   "provider:bedrock": providerMark("bedrock"),

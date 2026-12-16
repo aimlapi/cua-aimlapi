@@ -406,6 +406,55 @@ fn an_app_without_a_variable_of_its_own_is_pointed_at_the_connection() {
 }
 
 #[test]
+fn aimlapi_is_a_listed_aggregator_whose_key_goes_only_to_its_own_host() {
+    let p = provider("aimlapi").unwrap();
+    assert!(p.visible());
+    assert_eq!(p.tier, Tier::More);
+    // Its own exact host, and the key check is a path on it.
+    assert_eq!(p.base_url, "https://api.aimlapi.com/v1");
+    let check = p.check.unwrap();
+    assert_eq!((check.path, check.auth), ("/key", "bearer"));
+    assert!(p.models.iter().any(|m| m.id == p.default_model));
+    // Below every provider that was there before it: nobody's first pick moves.
+    for other in PROVIDERS
+        .iter()
+        .filter(|o| o.id != "aimlapi" && o.id != "custom")
+    {
+        assert!(other.rank < p.rank, "{} is ranked after aimlapi", other.id);
+    }
+
+    let conn = |id: &str| Connected {
+        provider: id.into(),
+        ..Default::default()
+    };
+    let have = |names: &'static [&'static str]| move |n: &str| names.contains(&n);
+    // OpenCode, Goose, Pi and OpenClaw are pointed at its base URL with its key.
+    for h in ["opencode", "goose", "pi", "openclaw"] {
+        let plan = endpoint_for(h, &[conn("aimlapi")], &have(&["AIMLAPI_API_KEY"])).unwrap();
+        assert_eq!(plan.provider, "aimlapi");
+        assert_eq!(plan.base_url, "https://api.aimlapi.com/v1");
+        assert_eq!(plan.model, "anthropic/claude-sonnet-5-5");
+        assert_eq!(plan.key_src, Some("AIMLAPI_API_KEY"));
+    }
+    // A provider connected before it keeps the endpoint.
+    let plan = endpoint_for(
+        "opencode",
+        &[conn("aimlapi"), conn("deepseek")],
+        &have(&["AIMLAPI_API_KEY", "DEEPSEEK_API_KEY"]),
+    )
+    .unwrap();
+    assert_eq!(plan.provider, "deepseek");
+    // The key is never handed to another provider's endpoint or to an app by name.
+    assert!(endpoint_for("opencode", &[conn("deepseek")], &have(&["AIMLAPI_API_KEY"])).is_none());
+    let only = saved(&[("AIMLAPI_API_KEY", "k")]);
+    for h in HARNESS_IDS {
+        assert!(deliver(h, &only).is_empty(), "{h} receives the key by name");
+    }
+    // Hermes has no aimlapi provider, so it is not told about one.
+    assert!(hermes::select(&[conn("aimlapi")], &have(&["AIMLAPI_API_KEY"])).is_empty());
+}
+
+#[test]
 fn hermes_names_the_connected_provider_and_borrows_no_logins() {
     let conn = |id: &str| Connected {
         provider: id.into(),

@@ -1873,6 +1873,59 @@ pub static PROVIDERS: &[Provider] = &[
         ],
     },
     Provider {
+        id: "aimlapi",
+        name: "AI/ML API",
+        icon: "aimlapi",
+        tier: Tier::More,
+        rank: 410,
+        kind: Kind::Aggregator,
+        hidden: false,
+        hidden_reason: "",
+        terms_review: false,
+        aliases: &["aiml", "aimlapi.com"],
+        wire: "openai-chat",
+        also_wires: &[],
+        base_url: "https://api.aimlapi.com/v1",
+        base_url_env: "",
+        default_model: "anthropic/claude-sonnet-5-5",
+        hermes_id: "",
+        key_help: "Create a key at aimlapi.com/app/keys.",
+        placeholder: "",
+        check: Some(Check { path: "/key", auth: "bearer" }),
+        apps: &[],
+        methods: &[
+            Method {
+                id: "key",
+                kind: MethodKind::ApiKey,
+                env: "AIMLAPI_API_KEY",
+                aliases: &[],
+                scope: "",
+                app: "",
+                flow: "",
+                label: "",
+                help: "",
+                terms_review: false,
+                secret_optional: false,
+                fields: &[
+                ],
+            },
+        ],
+        regions: &[
+        ],
+        models: &[
+            Model { id: "anthropic/claude-sonnet-5-5", name: "Claude Sonnet 5.5", fast: false, legacy: false },
+            Model { id: "anthropic/claude-opus-5-5", name: "Claude Opus 5.5", fast: false, legacy: false },
+            Model { id: "openai/gpt-5.6-sol", name: "GPT-5.6 Sol", fast: false, legacy: false },
+            Model { id: "google/gemini-3.8-flash", name: "Gemini 3.8 Flash", fast: false, legacy: false },
+            Model { id: "moonshot/kimi-k3-1-pro", name: "Kimi K3.1 Pro", fast: false, legacy: false },
+            Model { id: "zhipu/glm-5.4", name: "GLM 5.4", fast: false, legacy: false },
+            Model { id: "deepseek/deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash", fast: false, legacy: false },
+            Model { id: "anthropic/claude-haiku-5-5", name: "Claude Haiku 5.5", fast: true, legacy: false },
+        ],
+        delivery: &[
+        ],
+    },
+    Provider {
         id: "custom",
         name: "Custom endpoint",
         icon: "custom",
@@ -1948,7 +2001,7 @@ pub const READS: &[(&str, &[&str])] = &[
 ];
 
 /// The ids `cua connections add` takes (visible providers).
-pub const PROVIDER_IDS: &[&str] = &["anthropic", "openai", "openrouter", "google", "xai", "deepseek", "kimi", "github", "huggingface", "zai", "fireworks", "nvidia", "ollama-cloud", "deepinfra", "novita", "nebius-token-factory", "gmi", "upstage", "arcee", "ai-gateway", "opencode-zen", "opencode-go", "kilocode", "xiaomi", "stepfun", "minimax", "alibaba", "custom"];
+pub const PROVIDER_IDS: &[&str] = &["anthropic", "openai", "openrouter", "google", "xai", "deepseek", "kimi", "github", "huggingface", "zai", "fireworks", "nvidia", "ollama-cloud", "deepinfra", "novita", "nebius-token-factory", "gmi", "upstage", "arcee", "ai-gateway", "opencode-zen", "opencode-go", "kilocode", "xiaomi", "stepfun", "minimax", "alibaba", "aimlapi", "custom"];
 
 /// The text under `cua connections add --help`.
-pub const CLI_PROVIDER_HELP: &str = "Providers:\n  anthropic             Anthropic\n  openai                OpenAI\n  openrouter            OpenRouter\n  google                Google AI Studio\n  xai                   xAI\n  deepseek              DeepSeek\n  kimi                  Kimi (Moonshot)\n  github                GitHub Copilot\n  huggingface           Hugging Face\n  zai                   Z.AI (GLM)\n  fireworks             Fireworks AI\n  nvidia                NVIDIA NIM\n  ollama-cloud          Ollama Cloud\n  deepinfra             DeepInfra\n  novita                Novita AI\n  nebius-token-factory  Nebius Token Factory\n  gmi                   GMI Cloud\n  upstage               Upstage Solar\n  arcee                 Arcee AI\n  ai-gateway            Vercel AI Gateway\n  opencode-zen          OpenCode Zen\n  opencode-go           OpenCode Go\n  kilocode              Kilo Code\n  xiaomi                Xiaomi MiMo\n  stepfun               StepFun\n  minimax               MiniMax\n  alibaba               Qwen Cloud (Alibaba)\n  custom                Custom endpoint\n\nMethods: key (an API key read from stdin), import (the sign-in another app made on this machine), login (a code sign-in), endpoint (a base URL).\n";
+pub const CLI_PROVIDER_HELP: &str = "Providers:\n  anthropic             Anthropic\n  openai                OpenAI\n  openrouter            OpenRouter\n  google                Google AI Studio\n  xai                   xAI\n  deepseek              DeepSeek\n  kimi                  Kimi (Moonshot)\n  github                GitHub Copilot\n  huggingface           Hugging Face\n  zai                   Z.AI (GLM)\n  fireworks             Fireworks AI\n  nvidia                NVIDIA NIM\n  ollama-cloud          Ollama Cloud\n  deepinfra             DeepInfra\n  novita                Novita AI\n  nebius-token-factory  Nebius Token Factory\n  gmi                   GMI Cloud\n  upstage               Upstage Solar\n  arcee                 Arcee AI\n  ai-gateway            Vercel AI Gateway\n  opencode-zen          OpenCode Zen\n  opencode-go           OpenCode Go\n  kilocode              Kilo Code\n  xiaomi                Xiaomi MiMo\n  stepfun               StepFun\n  minimax               MiniMax\n  alibaba               Qwen Cloud (Alibaba)\n  aimlapi               AI/ML API\n  custom                Custom endpoint\n\nMethods: key (an API key read from stdin), import (the sign-in another app made on this machine), login (a code sign-in), endpoint (a base URL).\n";

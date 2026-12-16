@@ -863,6 +863,7 @@ pub const SIGNIN_REFUSALS: &[&str] = &["not_signed_in", "cancelled", "not_yet", 
 pub const CONNECTION_PROVIDERS: &[&str] = &[
     "actual",
     "ai-gateway",
+    "aimlapi",
     "alibaba",
     "anthropic",
     "arcee",

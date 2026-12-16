@@ -34,6 +34,7 @@ public enum ProviderRegistry {
         "stepfun",
         "minimax",
         "alibaba",
+        "aimlapi",
         "custom",
     ]
 
@@ -46,6 +47,7 @@ public enum ProviderRegistry {
         "xai": ["grok-4.6"],
         "deepseek": ["deepseek-flash"],
         "kimi": ["kimi-k3"],
+        "aimlapi": ["anthropic/claude-sonnet-5-5", "anthropic/claude-opus-5-5", "openai/gpt-5.6-sol", "google/gemini-3.8-flash", "moonshot/kimi-k3-1-pro", "zhipu/glm-5.4", "deepseek/deepseek-v4.1-flash", "anthropic/claude-haiku-5-5"],
     ]
 
     public static let methodKinds: [String] = [
